@@ -1,2 +1,100 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+:root {
+  --night: #111735;
+  --night-2: #1b2350;
+  --violet: #a994ff;
+  --violet-soft: #ded6ff;
+  --mint: #8ee6d1;
+  --star: #f8d879;
+  --pink: #ffb7d5;
+  --cream: #fff6df;
+  --white: #f9fbff;
+  --muted: #bac3e6;
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(255, 255, 255, 0.2);
+  font-family: "HarmonyOS Sans", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 20% 18%, rgba(142, 230, 209, 0.18), transparent 26%),
+    radial-gradient(circle at 78% 24%, rgba(248, 216, 121, 0.16), transparent 22%),
+    linear-gradient(145deg, #0b102a 0%, #171b3e 45%, #25205a 100%);
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 440px);
+  padding: 24px;
+}
+
+.phone-frame {
+  position: relative;
+  min-height: 860px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 34px;
+  padding: 22px;
+  background:
+    linear-gradient(180deg, rgba(27, 35, 80, 0.92) 0%, rgba(17, 23, 53, 0.96) 52%, #121735 100%);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.38);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 18px rgba(248, 216, 121, 0.78);
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+
+.star-a { left: 62px; top: 92px; }
+.star-b { right: 54px; top: 168px; animation-delay: 0.8s; }
+.star-c { left: 34px; top: 410px; animation-delay: 1.5s; }
+.star-d { right: 82px; top: 512px; animation-delay: 0.4s; }
+
+.moon {
+  position: absolute;
+  right: 44px;
+  top: 72px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 34px rgba(248, 216, 121, 0.42);
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: -5px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #1b2350;
+}
+
+.top-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
